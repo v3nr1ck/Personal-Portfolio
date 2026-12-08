@@ -8,6 +8,15 @@ import { ContactForm } from "@/components/contact-form"
 export default function Portfolio() {
   const projects = [
     {
+      title: "Built the platform for Upstream Facility Services and Home & Business Services",
+      description:
+        "Built the platform and infrastructure that delivers two Walmart service organizations. Upstream Facility Services went to market in April 2026 on that platform, offering the in-house multi-trade operation to other businesses: HVAC, refrigeration, electrical, plumbing, and general maintenance, covering urgent repair, preventive maintenance, and a client view of tickets, job status, and performance. The same platform is in build for Home and Business Services, trade labor at a home or a business: lawn care, TV mounting, HVAC, cleaning, and the rest of that catalog. The technician network behind the work is about 8,000 people covering 5,200+ Walmart and Sam's Club locations.",
+      image: "/upstream-services.jpg",
+      tags: ["Field Services", "Upstream", "Home & Business Services", "Work Orders"],
+      metrics: ["Upstream, April 2026", "Home & Business Services", "Tickets, job status, performance"],
+      year: "2026",
+    },
+    {
       title: "Lead Walmart Launch of Digital Twin & Physical AI",
       description:
         "As Principal Product Manager for Physical AI, Digital Twin, and spatial intelligence, led the end-to-end strategy and launch of a massive-scale Digital Twin ecosystem. Integrated real-time IoT sensor data into high-fidelity 2D and 3D environments that map the physical enterprise into a digital layer — enabling predictive maintenance, virtual walkthroughs, simulation modeling, and optimized spatial planning across the Walmart global footprint. The platform serves as a single source of truth for physical operations, bridging field-level hardware and executive strategic analysis.",
@@ -192,8 +201,8 @@ export default function Portfolio() {
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 18+ years building world-class products and platforms at Fortune 5 companies — from streaming media and
-                cloud-native 5G to enterprise Physical AI and Digital Twin. Passionate about creating user-centered
-                solutions that drive measurable business impact at scale.
+                cloud-native 5G to Physical AI, Digital Twin, and the field-service platforms behind Walmart's trade
+                and home-services businesses.
               </p>
             </div>
             <div className="relative">
@@ -223,8 +232,9 @@ export default function Portfolio() {
                   from Hopper and Sling TV to satellite broadband, IoT, and cloud-native 5G.
                 </p>
                 <p>
-                  Today I lead Physical AI, Digital Twin, and predictive analytics initiatives at Walmart, and advise
-                  select clients through Karamazov Group. My expertise spans product strategy, behavioral science,
+                  At Walmart I lead Physical AI, Digital Twin, and predictive analytics, and this year I have been building
+                  the platform and infrastructure that delivers Upstream Facility Services and Home and Business Services.
+                  I advise select clients through Karamazov Group. My expertise spans product strategy, behavioral science,
                   enterprise IoT, telecommunications infrastructure, and go-to-market execution at national scale.
                 </p>
                 <p>I'm passionate about mentoring the next generation of product leaders and eliminating apathy.</p>
@@ -236,6 +246,7 @@ export default function Portfolio() {
                 <div className="flex flex-wrap gap-2">
                   {[
                     "Product Strategy",
+                    "Field Service Platforms",
                     "Digital Twin",
                     "Physical AI",
                     "IoT Platforms",
