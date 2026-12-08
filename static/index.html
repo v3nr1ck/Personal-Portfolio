@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Venrick — Principal Product Manager</title>
+<meta name="description" content="James Venrick — Principal Product Manager with 18+ years building world-class products and platforms at Fortune 5 companies, from streaming media and cloud-native 5G to enterprise Physical AI and Digital Twin.">
+<style>
+  :root{
+    --bg:#0a0c11;
+    --bg-2:#0e1118;
+    --card:#131722;
+    --card-2:#171c2a;
+    --text:#eaeef6;
+    --muted:#9aa3b5;
+    --faint:#6b7385;
+    --accent:#5eead4;       /* teal */
+    --accent-2:#818cf8;     /* indigo */
+    --gold:#fbbf24;
+    --border:#222939;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#04211c}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  section{padding:100px 0;position:relative}
+  .kicker{
+    display:inline-block;color:var(--accent);font-size:.78rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.22em;margin-bottom:14px;
+  }
+  h2.section-title{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+  .section-sub{color:var(--muted);max-width:620px;margin-bottom:52px}
+
+  /* nav */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,12,17,.7);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s;
+  }
+  header.scrolled{border-bottom-color:var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--text);letter-spacing:-.01em}
+  .logo em{font-style:normal;color:var(--accent)}
+  nav ul{display:flex;gap:6px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:10px 14px;border-radius:8px;transition:color .2s,background .2s;display:inline-block}
+  nav a:hover{color:var(--text);background:var(--card)}
+  .nav-cta{
+    background:var(--accent);color:#04211c;padding:9px 20px;border-radius:999px;
+    font-size:.87rem;font-weight:700;text-decoration:none;transition:transform .15s;
+  }
+  .nav-cta:hover{transform:translateY(-1px)}
+  #menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;font-size:1.1rem;cursor:pointer}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;padding-bottom:60px}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(700px 480px at 85% 5%, rgba(94,234,212,.09), transparent 60%),
+      radial-gradient(600px 460px at 5% 90%, rgba(129,140,248,.09), transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);
+    background:var(--card);padding:7px 16px;border-radius:999px;font-size:.82rem;color:var(--muted);margin-bottom:28px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:800;line-height:1.06;letter-spacing:-.03em}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lede{color:var(--muted);font-size:1.1rem;max-width:600px;margin:24px 0 18px}
+  .hero .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:36px}
+  .chip{
+    font-size:.78rem;color:var(--accent);background:rgba(94,234,212,.08);
+    border:1px solid rgba(94,234,212,.25);padding:5px 13px;border-radius:999px;
+  }
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 28px;border-radius:11px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .2s;display:inline-block}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#04211c;box-shadow:0 8px 28px rgba(94,234,212,.18)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .portrait{position:relative}
+  .portrait img{
+    width:100%;border-radius:20px;display:block;aspect-ratio:4/5;object-fit:cover;
+    border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .portrait::after{
+    content:"";position:absolute;inset:-14px;border-radius:26px;z-index:-1;
+    background:linear-gradient(135deg,rgba(94,234,212,.25),rgba(129,140,248,.25));
+    filter:blur(30px);
+  }
+
+  /* stats band */
+  .stats-band{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-2);padding:0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+  .stat{background:var(--bg-2);padding:34px 20px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:.83rem}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .about-grid p{color:var(--muted);margin-bottom:16px}
+  .about-grid p strong{color:var(--text)}
+  .expertise{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+  .expertise h3{font-size:1rem;margin-bottom:16px}
+  .expertise .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .expertise .chip{color:var(--muted);background:var(--card-2);border-color:var(--border);font-size:.8rem}
+
+  /* work timeline */
+  .work{background:var(--bg-2)}
+  .timeline{position:relative;margin-top:8px}
+  .timeline::before{
+    content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));opacity:.35;
+  }
+  .t-item{position:relative;padding:0 0 44px 64px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item .node{
+    position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;
+    background:var(--bg-2);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
+  }
+  .t-item .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .t-year{
+    display:inline-block;font-size:.76rem;font-weight:700;color:var(--accent);
+    border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.07);
+    padding:3px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:.06em;
+  }
+  .t-card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;display:grid;grid-template-columns:300px 1fr;transition:transform .2s,border-color .2s;
+  }
+  .t-card:hover{transform:translateY(-3px);border-color:rgba(94,234,212,.4)}
+  .t-card img{width:100%;height:100%;min-height:210px;object-fit:cover;display:block}
+  .t-body{padding:26px 28px}
+  .t-body h3{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:10px}
+  .t-body p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .results{display:flex;gap:7px;flex-wrap:wrap}
+  .results .r{
+    font-size:.72rem;color:var(--accent);background:rgba(94,234,212,.08);
+    border:1px solid rgba(94,234,212,.22);padding:3px 10px;border-radius:999px;
+  }
+  .results .r.gold{color:var(--gold);background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.25)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:34px}
+  .contact-card h3{margin-bottom:6px;font-size:1.05rem}
+  .contact-card .email{
+    display:inline-block;color:var(--accent);font-size:1.15rem;font-weight:700;
+    text-decoration:none;margin:10px 0 4px;
+  }
+  .contact-card .email:hover{text-decoration:underline}
+  .contact-card a.li{color:var(--muted);text-decoration:none;font-size:.92rem}
+  .contact-card a.li:hover{color:var(--text)}
+  .help-list{list-style:none;margin-top:22px;border-top:1px solid var(--border);padding-top:20px}
+  .help-list li{color:var(--muted);font-size:.92rem;padding:7px 0 7px 26px;position:relative}
+  .help-list li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+  form{display:grid;gap:14px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:.8rem;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
+  input,select,textarea{
+    width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;
+    color:var(--text);padding:12px 14px;font:inherit;font-size:.92rem;transition:border-color .2s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{resize:vertical;min-height:120px}
+  form .btn{border:0;cursor:pointer;justify-self:start}
+
+  footer{padding:36px 0;border-top:1px solid var(--border)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  footer p{color:var(--faint);font-size:.85rem}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    section{padding:72px 0}
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .portrait{max-width:340px}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .t-card{grid-template-columns:1fr}
+    .t-card img{min-height:180px;max-height:220px}
+    nav ul{
+      position:fixed;inset:66px 0 auto 0;background:var(--bg-2);flex-direction:column;
+      padding:18px 24px;gap:4px;border-bottom:1px solid var(--border);
+      transform:translateY(-130%);transition:transform .3s;
+    }
+    nav ul.open{transform:none}
+    nav a{display:block}
+    #menu-btn{display:block}
+    .nav-cta{display:none}
+    .frow{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top">james<em>.venrick</em></a>
+    <nav>
+      <button id="menu-btn" aria-label="Menu">☰</button>
+      <ul id="navlist">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> Open to advisory &amp; mentoring</span>
+      <h1>James Venrick — <span class="grad">Principal Product Manager</span></h1>
+      <p class="lede">18+ years building world-class products and platforms at Fortune 5 companies — from streaming media and cloud-native 5G to enterprise Physical AI and Digital Twin. Passionate about creating user-centered solutions that drive measurable business impact at scale.</p>
+      <div class="chips">
+        <span class="chip">Physical AI</span>
+        <span class="chip">Digital Twin</span>
+        <span class="chip">Enterprise IoT</span>
+        <span class="chip">5G &amp; Open RAN</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#work">View My Work</a>
+        <a class="btn btn-ghost" href="#contact">Let's Connect</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="assets/profile.jpeg" alt="James Venrick">
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>18+</b><span>Years Building Products</span></div>
+      <div class="stat"><b>Fortune 5</b><span>Companies Led Platforms At</span></div>
+      <div class="stat"><b>$689M</b><span>Annual Revenue Impact Delivered</span></div>
+      <div class="stat"><b>0→7.2M</b><span>5G Customers in 3 Years</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <span class="kicker reveal">About Me</span>
+    <h2 class="section-title reveal">Building businesses in emerging markets</h2>
+    <p class="section-sub reveal">From entrepreneur to platform leader — a career defined by launching what's next.</p>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a product and technology executive whose career has been defined by building businesses in emerging and disruptive markets. I began as an entrepreneur before the 2008 financial crisis, then spent <strong>thirteen years at DISH Network</strong> repeatedly selected to launch new platforms, services, and networks — from Hopper and Sling TV to satellite broadband, IoT, and cloud-native 5G.</p>
+        <p>Today I lead <strong>Physical AI, Digital Twin, and predictive analytics</strong> initiatives at Walmart, and advise select clients through <strong>Karamazov Group</strong>. My expertise spans product strategy, behavioral science, enterprise IoT, telecommunications infrastructure, and go-to-market execution at national scale.</p>
+        <p>I'm passionate about mentoring the next generation of product leaders and eliminating apathy.</p>
+      </div>
+      <div class="expertise reveal">
+        <h3>Core Expertise</h3>
+        <div class="chips">
+          <span class="chip">Product Strategy</span>
+          <span class="chip">Digital Twin</span>
+          <span class="chip">Physical AI</span>
+          <span class="chip">IoT Platforms</span>
+          <span class="chip">5G &amp; Open RAN</span>
+          <span class="chip">Data Analytics</span>
+          <span class="chip">Behavioral Science</span>
+          <span class="chip">OTT &amp; Streaming</span>
+          <span class="chip">Telecommunications</span>
+          <span class="chip">Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <span class="kicker reveal">Featured Work</span>
+    <h2 class="section-title reveal">Products &amp; initiatives I've led</h2>
+    <p class="section-sub reveal">A selection of impactful work across retail tech, telecommunications, streaming, and IoT.</p>
+
+    <div class="timeline">
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2024 – 25</span>
+        <div class="t-card">
+          <img src="assets/digital-twin.jpeg" alt="Digital Twin & Physical AI" loading="lazy">
+          <div class="t-body">
+            <h3>Lead Walmart Launch of Digital Twin &amp; Physical AI</h3>
+            <p>As Principal Product Manager for Physical AI, Digital Twin, and spatial intelligence, led the end-to-end strategy and launch of a massive-scale Digital Twin ecosystem. Integrated real-time IoT sensor data into high-fidelity 2D and 3D environments mapping the physical enterprise into a digital layer — enabling predictive maintenance, virtual walkthroughs, simulation modeling, and optimized spatial planning across the Walmart global footprint.</p>
+            <div class="results">
+              <span class="r gold">Enterprise-Scale Visualization</span><span class="r gold">Spatial Intelligence</span>
+              <span class="r">Real-Time IoT Integration</span><span class="r">3D Visualization</span><span class="r">Predictive Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2023</span>
+        <div class="t-card">
+          <img src="assets/iot-alerting.png" alt="IoT Monitoring & Alerting" loading="lazy">
+          <div class="t-body">
+            <h3>Deployed Real-Time IoT Monitoring &amp; Alerting Application</h3>
+            <p>Led the complete redesign of Walmart's enterprise IoT alerting and monitoring platform. Built predictive failure detection across refrigeration and HVAC systems, dramatically reducing product loss and operational waste through real-time telemetry, intelligent alerting, and cross-functional operational workflows.</p>
+            <div class="results">
+              <span class="r gold">Predictive Failure Detection</span><span class="r gold">Enterprise IoT Scale</span>
+              <span class="r">Operational Waste Reduction</span><span class="r">UX Research</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2023</span>
+        <div class="t-card">
+          <img src="assets/mpgs.jpeg" alt="Indoor Positioning mGPS" loading="lazy">
+          <div class="t-body">
+            <h3>Delivered Walmart's First Indoor Positioning (mGPS) Solution</h3>
+            <p>Launched Walmart's first indoor positioning platform (mGPS), enabling spatial awareness and location intelligence inside retail facilities. Connected physical store environments to digital operational systems — a foundational capability for downstream Physical AI and Digital Twin initiatives.</p>
+            <div class="results">
+              <span class="r gold">First-to-Market at Walmart</span><span class="r gold">In-Store Spatial Awareness</span>
+              <span class="r">Physical-Digital Integration</span><span class="r">Enterprise Platforms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2022</span>
+        <div class="t-card">
+          <img src="assets/ticketing.jpeg" alt="CMMS Ticketing Platform" loading="lazy">
+          <div class="t-body">
+            <h3>Built End-to-End Ticketing System for Technician &amp; IT Escalation</h3>
+            <p>Spearheaded the research, design, and development of Walmart's enterprise CMMS and single-point-of-entry ticketing platform. Unified technician, facilities, and IT escalation workflows into one system supporting nationwide store operations at massive scale.</p>
+            <div class="results">
+              <span class="r gold">1.2M Associates</span>
+              <span class="r">Single-Point Escalation</span><span class="r">Machine Learning</span><span class="r">Data Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2021</span>
+        <div class="t-card">
+          <img src="assets/karamazov.jpeg" alt="Karamazov Group" loading="lazy">
+          <div class="t-body">
+            <h3>Founded Karamazov Group — Executive Advisory &amp; Technical Consulting</h3>
+            <p>Founded Karamazov Group as Principal Consultant, providing executive advisory on product strategy, enterprise architecture, digital transformation, IoT platforms, AI systems, computer vision, and Physical AI — including hands-on technical validation and model fine-tuning for select clients.</p>
+            <div class="results">
+              <span class="r gold">Founder &amp; Principal Consultant</span><span class="r">IoT &amp; AI Systems</span>
+              <span class="r">Executive Advisory</span><span class="r">Ongoing Practice</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2021</span>
+        <div class="t-card">
+          <img src="assets/fiber.jpeg" alt="Frontier Fiber Expansion" loading="lazy">
+          <div class="t-body">
+            <h3>Launched Frontier's 10M-Home Fiber Expansion Strategy</h3>
+            <p>In four months as Senior Engineering Manager, stood up the team, mission, and full network transformation framework for Frontier Communications — covering nationwide fiber deployment, greenfield expansion, and DSL-to-fiber migration. Used advanced analytics to secure board-level approval for major infrastructure investments.</p>
+            <div class="results">
+              <span class="r gold">10M-Home Buildout Target</span><span class="r gold">$689M Annual Revenue Increase</span>
+              <span class="r">Board-Level Approval</span><span class="r">Greenfield Expansion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2021</span>
+        <div class="t-card">
+          <img src="assets/openran.jpeg" alt="5G SA Open RAN Network" loading="lazy">
+          <div class="t-body">
+            <h3>Delivered Industry-First 5G SA Open RAN Network to Production</h3>
+            <p>Played a key leadership role in DISH's greenfield 5G NR Standalone network following the Boost Mobile acquisition. Drove core network architecture, hybrid-cloud data center strategy, and multi-vendor Open RAN integration — delivering the world's first containerized, fully software-based 5G Core/IMS in production and the industry's first Voice-over-New-Radio (VoNR) call.</p>
+            <div class="results">
+              <span class="r gold">First Containerized 5G Core/IMS</span><span class="r gold">First VoNR Call</span>
+              <span class="r">0–7.2M Customers in 3 Years</span><span class="r">Predictive Fault Detection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2021</span>
+        <div class="t-card">
+          <img src="assets/mvdds.jpeg" alt="MVDDS Spectrum Program" loading="lazy">
+          <div class="t-body">
+            <h3>Led DISH MVDDS Spectrum Preservation Program</h3>
+            <p>Led DISH Network's nationwide MVDDS spectrum preservation deployment. Directed end-to-end strategy across site acquisition, rooftop lease negotiations, equipment provisioning, and partner coordination — protecting billions in strategic spectrum value and enabling scalable access across urban and suburban footprints.</p>
+            <div class="results">
+              <span class="r gold">Billions in Spectrum Value Preserved</span><span class="r">Nationwide Deployment</span>
+              <span class="r">Multi-Year Partner Agreements</span><span class="r">Contract Negotiations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2019</span>
+        <div class="t-card">
+          <img src="assets/ontechn.jpeg" alt="OnTech Smart Services" loading="lazy">
+          <div class="t-body">
+            <h3>Founded OnTech Smart Services — Smart-Home Installation Business</h3>
+            <p>Helped found and scale OnTech Smart Services, DISH Network's internal smart-home installation business. Built the service from zero — defining product strategy, service catalog, installation and support models, customer experience standards, and nationwide operational processes.</p>
+            <div class="results">
+              <span class="r gold">Built from Zero</span><span class="r">Nationwide Service Model</span>
+              <span class="r">Smart Home</span><span class="r">Customer Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2018</span>
+        <div class="t-card">
+          <img src="assets/lorawan.jpeg" alt="NB-IoT / LoRaWAN Network" loading="lazy">
+          <div class="t-body">
+            <h3>Built Narrowband IoT / LoRaWAN Network for Enterprise Scale</h3>
+            <p>Directed the Narrowband IoT and LoRaWAN network build-out at DISH Network to support massive-scale IoT deployments across agriculture, industrial, and enterprise environments — including site infrastructure, hardware, manufacturing partnerships, analytics integrations, and third-party platform connectivity.</p>
+            <div class="results">
+              <span class="r gold">Massive-Scale IoT Deployments</span><span class="r">Agriculture &amp; Industrial</span>
+              <span class="r">NB-IoT</span><span class="r">LoRaWAN</span><span class="r">M2M Communications</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2014</span>
+        <div class="t-card">
+          <img src="assets/lte.jpeg" alt="Fixed 4G TDD-LTE Pilot" loading="lazy">
+          <div class="t-body">
+            <h3>Fixed 4G TDD-LTE Pilot — Product Launch &amp; Performance Lead</h3>
+            <p>Led the pilot launch of a Fixed 4G TDD-LTE product in partnership with nTelos and Sprint, acting as the MVNO business owner. Defined and tracked KPIs across customer acquisition, break/fix incidents, product stability, attrition, profitability, and frontline performance.</p>
+            <div class="results">
+              <span class="r">Fixed Wireless</span><span class="r">MVNO</span><span class="r">LTE</span><span class="r">Product Launch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2014</span>
+        <div class="t-card">
+          <img src="assets/sling.jpeg" alt="DISH International & Sling TV" loading="lazy">
+          <div class="t-body">
+            <h3>DISH International &amp; Sling TV</h3>
+            <p>Chosen to lead the full vertical stand-up of DISH International, an OTT IPTV service delivering content in more than 190 languages — owning product architecture, hardware design, billing, CRM, tax compliance, IT infrastructure, training, and operations. The same foundation powered the launch of Sling TV, one of the first major U.S. OTT streaming platforms.</p>
+            <div class="results">
+              <span class="r gold">190+ Languages</span>
+              <span class="r">10M Downloads</span><span class="r">OTT Streaming</span><span class="r">IPTV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2014</span>
+        <div class="t-card">
+          <img src="assets/crypto.jpeg" alt="Cryptocurrency Payments at DISH" loading="lazy">
+          <div class="t-body">
+            <h3>Launched Cryptocurrency Payment Support at DISH</h3>
+            <p>Led the integration of Bitcoin Cash as a payment option for DISH Network customers. Transitioned payment processing to BitPay, enabling secure, real-time cryptocurrency transactions for subscriptions and pay-per-view services — positioning DISH as a pioneer in blockchain payments within the pay-TV industry.</p>
+            <div class="results">
+              <span class="r">Payments</span><span class="r">Blockchain</span><span class="r">FinTech</span><span class="r">Product Launch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2014</span>
+        <div class="t-card">
+          <img src="assets/wireline.jpeg" alt="dishNET Wireline DSL" loading="lazy">
+          <div class="t-body">
+            <h3>Launched dishNET Wireline — DSL Broadband Across 26 States</h3>
+            <p>Led the full operational and technical launch of dishNET Wireline, DISH Network's DSL broadband service spanning 26 states. Owned end-to-end product delivery including network integration, customer provisioning, installation workflows, and nationwide support frameworks.</p>
+            <div class="results">
+              <span class="r gold">26-State Launch</span><span class="r">End-to-End Ownership</span>
+              <span class="r">DSL Broadband</span><span class="r">Nationwide Operations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2013</span>
+        <div class="t-card">
+          <img src="assets/hopper.jpeg" alt="Hopper with Sling" loading="lazy">
+          <div class="t-body">
+            <h3>Launched Hopper with Sling — DISH's Award-Winning Whole-Home DVR</h3>
+            <p>Played a central role in launching the Hopper family of set-top boxes — introducing whole-home DVR with simultaneous recording of up to six live programs, multi-room viewing, and integrated Slingbox technology for remote streaming. The platform won multiple Best of CES awards and helped drive a major increase in shareholder value.</p>
+            <div class="results">
+              <span class="r gold">Multiple Best of CES Awards</span><span class="r">Six Simultaneous Recordings</span>
+              <span class="r">Multi-Room &amp; Remote Streaming</span><span class="r">CES Innovation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2013</span>
+        <div class="t-card">
+          <img src="assets/dishanywhere.jpeg" alt="DISH Anywhere" loading="lazy">
+          <div class="t-body">
+            <h3>Launched DISH Anywhere (DISHOnline.com)</h3>
+            <p>Led the operationalization of DISH Anywhere and DISHOnline.com — integrating live streaming, video-on-demand, Blockbuster early-release content, and Sling capabilities into a unified customer experience accessible across devices. Connected the Hopper platform to the cloud and defined the end-to-end model for place-shifted television.</p>
+            <div class="results">
+              <span class="r">Live + On-Demand Integration</span><span class="r">Multi-Device Access</span>
+              <span class="r">OTT</span><span class="r">Cross-Platform</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <span class="node"></span><span class="t-year">2012</span>
+        <div class="t-card">
+          <img src="assets/wireline.jpeg" alt="dishNET Satellite Internet" loading="lazy">
+          <div class="t-body">
+            <h3>dishNET Product Launch Lead — Satellite Internet for Rural Markets</h3>
+            <p>Led the product launch of dishNET, DISH Network's VSAT satellite internet service for rural markets — including ground station integrations, custom modem and router strategies, NOC telemetry, and nationwide support systems built in partnership with HughesNet, WildBlue, and ViaSat.</p>
+            <div class="results">
+              <span class="r gold">0–1M Customers in 1 Year</span><span class="r">HughesNet / ViaSat Integration</span>
+              <span class="r">Satellite Internet</span><span class="r">Rural Broadband</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker reveal">Contact</span>
+    <h2 class="section-title reveal">Let's connect</h2>
+    <p class="section-sub reveal">I'm always interested in discussing product strategy, mentoring opportunities, or potential collaborations.</p>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Get in Touch</h3>
+        <a class="email" href="mailto:venrick@gmail.com">venrick@gmail.com</a><br>
+        <a class="li" href="https://linkedin.com/in/jamesven" target="_blank" rel="noopener">linkedin.com/in/jamesven</a>
+        <ul class="help-list">
+          <li>Product strategy consulting</li>
+          <li>Mentoring and career guidance</li>
+          <li>Speaking engagements</li>
+          <li>Advisory opportunities</li>
+        </ul>
+      </div>
+      <form class="contact-card reveal" id="contact-form">
+        <div class="frow">
+          <div><label for="cf-name">Name *</label><input id="cf-name" required placeholder="Your name"></div>
+          <div><label for="cf-email">Email *</label><input id="cf-email" type="email" required placeholder="you@company.com"></div>
+        </div>
+        <div class="frow">
+          <div><label for="cf-company">Company</label><input id="cf-company" placeholder="Optional"></div>
+          <div>
+            <label for="cf-subject">Subject *</label>
+            <select id="cf-subject" required>
+              <option value="">What would you like to discuss?</option>
+              <option>Product strategy consulting</option>
+              <option>Mentoring / career guidance</option>
+              <option>Speaking engagement</option>
+              <option>Advisory opportunity</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+        <div><label for="cf-message">Message *</label><textarea id="cf-message" required placeholder="Tell me a bit about what you have in mind…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year"></span> James Venrick. All rights reserved.</p>
+    <p>vnrk.xyz</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10));
+
+  const menuBtn = document.getElementById('menu-btn');
+  const navlist = document.getElementById('navlist');
+  menuBtn.addEventListener('click', () => navlist.classList.toggle('open'));
+  navlist.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlist.classList.remove('open')));
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // static contact form -> opens mailto with prefilled body
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value;
+    const email = document.getElementById('cf-email').value;
+    const company = document.getElementById('cf-company').value;
+    const subject = document.getElementById('cf-subject').value;
+    const message = document.getElementById('cf-message').value;
+    const body = `Name: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\n\n${message}`;
+    location.href = `mailto:venrick@gmail.com?subject=${encodeURIComponent(subject || 'Website inquiry')}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
