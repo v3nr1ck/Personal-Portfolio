@@ -196,9 +196,12 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+              <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-3 leading-tight">
                 Distinguished Product Manager
               </h1>
+              <p className="text-lg font-semibold text-gray-800 mb-6">
+                Director-level individual contributor at Walmart.
+              </p>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 18+ years building world-class products and platforms at Fortune 5 companies — from streaming media and
                 cloud-native 5G to Physical AI, Digital Twin, and the field-service platforms behind Walmart's trade
