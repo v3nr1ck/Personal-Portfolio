@@ -197,7 +197,7 @@ export default function Portfolio() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Principal Product Manager
+                Distinguished Product Manager
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 18+ years building world-class products and platforms at Fortune 5 companies — from streaming media and
